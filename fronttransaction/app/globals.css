@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* Neumorphic Medical Design System for Next.js */
+
+@layer base {
+  :root {
+    /* Neumorphic Medical Design System */
+    --background: 210 20% 96%;
+    --foreground: 210 40% 20%;
+
+    --card: 210 20% 96%;
+    --card-foreground: 210 40% 20%;
+
+    --popover: 210 20% 98%;
+    --popover-foreground: 210 40% 20%;
+
+    /* Medical Blue Primary */
+    --primary: 200 80% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 200 80% 65%;
+
+    /* Surgical Green Accent */
+    --secondary: 160 65% 50%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-glow: 160 65% 70%;
+
+    /* Muted Neumorphic */
+    --muted: 210 20% 92%;
+    --muted-foreground: 210 30% 45%;
+
+    /* Surgical Accent */
+    --accent: 160 65% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Recording Red */
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --recording: 0 75% 55%;
+    --recording-glow: 0 75% 75%;
+
+    --border: 210 20% 88%;
+    --input: 210 20% 94%;
+    --ring: 200 80% 45%;
+
+    --radius: 1rem;
+
+    /* Neumorphic Shadows */
+    --shadow-light: 210 20% 100%;
+    --shadow-dark: 210 20% 80%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(200 80% 45%), hsl(200 80% 55%));
+    --gradient-secondary: linear-gradient(135deg, hsl(160 65% 50%), hsl(160 65% 60%));
+    --gradient-recording: linear-gradient(135deg, hsl(0 75% 55%), hsl(0 75% 65%));
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 210 30% 12%;
+    --foreground: 210 20% 95%;
+
+    --card: 210 30% 15%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 210 30% 15%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 200 80% 55%;
+    --primary-foreground: 210 30% 12%;
+    --primary-glow: 200 80% 70%;
+
+    --secondary: 160 65% 55%;
+    --secondary-foreground: 210 30% 12%;
+    --secondary-glow: 160 65% 75%;
+
+    --muted: 210 30% 18%;
+    --muted-foreground: 210 20% 65%;
+
+    --accent: 160 65% 55%;
+    --accent-foreground: 210 30% 12%;
+
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --recording: 0 75% 60%;
+    --recording-glow: 0 75% 80%;
+
+    --border: 210 30% 20%;
+    --input: 210 30% 18%;
+    --ring: 200 80% 55%;
+
+    --shadow-light: 210 30% 18%;
+    --shadow-dark: 210 30% 8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Neumorphic Effects */
+  .neu-flat {
+    background: hsl(var(--background));
+    box-shadow: 
+      6px 6px 12px hsl(var(--shadow-dark)),
+      -6px -6px 12px hsl(var(--shadow-light));
+  }
+
+  .neu-pressed {
+    background: hsl(var(--background));
+    box-shadow: 
+      inset 4px 4px 8px hsl(var(--shadow-dark)),
+      inset -4px -4px 8px hsl(var(--shadow-light));
+  }
+
+  .neu-raised {
+    background: hsl(var(--background));
+    box-shadow: 
+      8px 8px 16px hsl(var(--shadow-dark)),
+      -8px -8px 16px hsl(var(--shadow-light));
+  }
+
+  .neu-hover {
+    transition: var(--transition-smooth);
+  }
+
+  .neu-hover:hover {
+    box-shadow: 
+      10px 10px 20px hsl(var(--shadow-dark)),
+      -10px -10px 20px hsl(var(--shadow-light));
+    transform: translateY(-2px);
+  }
+
+  /* Pulse Animation for Recording */
+  .pulse-recording {
+    animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      opacity: 1;
+      box-shadow: 0 0 0 0 hsl(var(--recording-glow) / 0.7);
+    }
+    50% {
+      opacity: 0.8;
+      box-shadow: 0 0 0 15px hsl(var(--recording-glow) / 0);
+    }
+  }
+
+  /* VU Meter Animation */
+  .vu-bar {
+    transition: height 0.1s ease-out;
+  }
+}
